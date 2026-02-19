@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>برنامه تمرین حدس عدد</title>
+<style>
+    @font-face{
+        font-family: "poppins";
+        src: url("fonts/PoppinsLatin-Medium.ttf");
+    }
+body{
+    font-family: "poppins";
+    text-align:center;
+    background:#f2f2f2;
+}
+.box{
+    background: linear-gradient( #0f0c29, #302b63, #0f0c29);
+    padding:50px;
+    width:350px;
+    margin:50px auto;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    color: white;
+}
+button{
+    padding: 15px;
+    margin-top:10px;
+    color: white;
+    background-color: #1E88E5;
+    border: none;
+    border-radius: 10px;
+    font-family: "poppins";
+    transition: all 0.2s;
+}
+button:hover{
+    color: #1E88E5;
+    background-color: #fff;
+    cursor: pointer;
+}
+#guessInput{
+    padding: 10px;
+    border-radius: 20px;
+}
+#guessInput:focus{
+    outline: none;
+}
+@media(max-width:1000px){
+    .box{
+        width: 250px;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>برنامه تمرین حدس عدد</h2>
+    <p>تمرین حدس عدد</p>
+    <p>عدد دورقمی بین 10 تا 99 را حدس بزنید</p>
+    <p>----------------------------------------</p>
+    <p>راهنمایی:عدد یک عدد دو رقمی بین 10 تا 99 است</p>
+
+    <p id="round"></p>
+    <p id="score">امتیاز فعلی : 100</p>
+
+    <input type="text" id="guessInput" maxlength="2" placeholder="(دو رقم)عدد را وارد کنید">
+    <br>
+    <button onclick="checkGuess()">ثبت حدس</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let secretNumber = Math.floor(Math.random() * 90) + 10;
+let attempts = 10;
+let score = 100;
+let currentAttempt = 0;
+
+updateRound();
+
+function updateRound(){
+    document.getElementById("round").innerText =
+    "--- مرحله " + (currentAttempt + 1) + " از " + attempts;
+}
+
+function checkGuess(){
+    let guess = document.getElementById("guessInput").value;
+    let message = document.getElementById("message");
+
+    if(guess.length != 2 || isNaN(guess)){
+        message.innerText = "لطفا دقیقا دو رقم وارد کنید";
+        return;
+    }
+
+    if(parseInt(guess) === secretNumber){
+        message.innerText =
+        "تبریک! عدد " + secretNumber + " را پیدا کردید \nامتیاز نهایی:" + score +
+        "\nافرین موفق شدید";
+        return;
+    }
+
+    let correct_digits = 0;
+    let secretStr = secretNumber.toString();
+
+    for(let i=0; i<2; i++){
+        if(guess[i] === secretStr[i]){
+            correct_digits++;
+        }
+    }
+
+    score -= 10;
+    currentAttempt++;
+
+    document.getElementById("score").innerText =
+    "امتیاز فعلی : " + score;
+
+    if(correct_digits == 2){
+        message.innerText = "هر دو رقم درست است اما ترتیب انها اشتباه است";
+    }
+    else if(correct_digits == 1){
+        message.innerText = "یکی از ارقام درست است";
+    }
+    else{
+        if(parseInt(guess) > secretNumber){
+            message.innerText = "عدد مخفی از این کوچکتر است";
+        }else{
+            message.innerText = "عدد مخفی از این بزرگتر است";
+        }
+    }
+
+    if(currentAttempt >= attempts){
+        message.innerText =
+        "بمتاسفانه ! عدد صحیح بود " + secretNumber +
+        "\n دوباره تلاش کنید";
+    }
+
+    updateRound();
+}
+</script>
+
+</body>
+</html>
